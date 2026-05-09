@@ -1,0 +1,58 @@
+/* ===== CATEGORY THEMES ===== */
+
+/* Estas clases se aplican a la tarjeta en la vista de modal (vm-header) o a la tarjeta misma */
+
+/* Cumpleaños */
+.theme-cumpleanos .vm-header {
+  background: linear-gradient(135deg, #fff5f8 0%, #fff 100%);
+  border-bottom: 2px solid #ffb6c1;
+}
+.theme-cumpleanos .vm-title { color: #d6336c; }
+
+/* Navidad */
+.theme-navidad .vm-header {
+  background: linear-gradient(135deg, #fff0f0 0%, #fff 100%);
+  border-bottom: 2px solid #ff4d4f;
+}
+.theme-navidad .vm-title { color: #c62828; }
+
+/* Aniversarios */
+.theme-aniversarios .vm-header {
+  background: linear-gradient(135deg, #fff0f5 0%, #fff 100%);
+  border-bottom: 2px solid #800020;
+}
+.theme-aniversarios .vm-title { color: #800020; }
+
+/* Graduaciones */
+.theme-graduaciones .vm-header {
+  background: linear-gradient(135deg, #f8f9fa 0%, #fff 100%);
+  border-bottom: 2px solid #d4af37;
+}
+.theme-graduaciones .vm-title { color: #212529; }
+
+/* Familia */
+.theme-familia .vm-header {
+  background: linear-gradient(135deg, #fdf5e6 0%, #fff 100%);
+  border-bottom: 2px solid #cd853f;
+}
+.theme-familia .vm-title { color: #8b4513; }
+
+/* Viajes */
+.theme-viajes .vm-header {
+  background: linear-gradient(135deg, #f0f8ff 0%, #fff 100%);
+  border-bottom: 2px solid #87ceeb;
+}
+.theme-viajes .vm-title { color: #0056b3; }
+
+/* Logros */
+.theme-logros .vm-header {
+  background: linear-gradient(135deg, #fffbf0 0%, #fff 100%);
+  border-bottom: 2px solid #ffd700;
+}
+.theme-logros .vm-title { color: #b8860b; }
+
+/* Default / Otros */
+.theme-default .vm-header {
+  background: linear-gradient(135deg, #fceef3 0%, #fff 100%);
+  border-bottom: 2px solid var(--color-primary);
+}

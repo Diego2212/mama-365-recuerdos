@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>365 Recuerdos Para Mamá ❤️</title>
+  <meta name="description" content="Un regalo emocional para mamá: 365 recuerdos, cartas y momentos guardados para siempre." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lato:wght@300;400;700&family=Dancing+Script:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/themes.css" />
+</head>
+<body>
+
+<!-- ===== PARTICLES CANVAS ===== -->
+<canvas id="particles-canvas"></canvas>
+
+<!-- ===== SCREEN 1: WELCOME ===== -->
+<section id="welcome-screen" class="screen active">
+  <div class="welcome-bg"></div>
+  <div class="floating-elements" id="floating-el"></div>
+  <div class="welcome-content">
+    <div class="welcome-badge">🌸 Día de las Madres 2026 🌸</div>
+    <h1 class="welcome-title">Para Mamá</h1>
+    <p class="welcome-subtitle">Un regalo que no termina hoy,<br>sino que guarda nuestra historia para siempre.</p>
+    <div class="welcome-decoration">❤️</div>
+    <button id="btn-open-gift" class="btn-gift">
+      <span class="btn-gift-icon">🎁</span>
+      <span>Abrir regalo</span>
+      <div class="btn-shimmer"></div>
+    </button>
+    <p class="welcome-hint">Con todo mi amor para ti</p>
+  </div>
+  <button id="btn-music" class="btn-music" title="Activar música">🎵</button>
+</section>
+
+<!-- ===== SCREEN 2: COUNTDOWN GATE (LOCKED) ===== -->
+<section id="gate-screen" class="gate-screen">
+  <div class="gate-bg-blur"></div>
+  <div class="gate-content">
+    <div class="gate-lock" id="gate-lock">🔒</div>
+    <div class="gate-badge">El regalo se abre en...</div>
+    <h2 class="gate-title">Día de las Madres</h2>
+    <p class="gate-date">10 de Mayo, 2026 — 12:00 a.m.</p>
+
+    <!-- BIG COUNTDOWN -->
+    <div class="gate-countdown">
+      <div class="gate-cd-card">
+        <div class="gate-cd-num" id="gate-days">00</div>
+        <div class="gate-cd-label">Días</div>
+      </div>
+      <div class="gate-cd-sep">:</div>
+      <div class="gate-cd-card">
+        <div class="gate-cd-num" id="gate-hours">00</div>
+        <div class="gate-cd-label">Horas</div>
+      </div>
+      <div class="gate-cd-sep">:</div>
+      <div class="gate-cd-card">
+        <div class="gate-cd-num" id="gate-mins">00</div>
+        <div class="gate-cd-label">Minutos</div>
+      </div>
+      <div class="gate-cd-sep">:</div>
+      <div class="gate-cd-card">
+        <div class="gate-cd-num" id="gate-secs">00</div>
+        <div class="gate-cd-label">Segundos</div>
+      </div>
+    </div>
+
+    <p class="gate-message">
+      💝 Este regalo fue hecho con todo mi amor.<br>
+      Espera hasta mañana para descubrir lo que te preparé.
+    </p>
+
+    <div class="gate-divider">✦ ✦ ✦</div>
+    <p class="gate-hint">Cuando llegue la medianoche, la puerta se abrirá sola.</p>
+  </div>
+</section>
+
+<!-- ===== SCREEN 3: MAIN APP ===== -->
+<section id="app-screen" class="screen">
+
+  <!-- Navigation -->
+  <nav class="app-nav">
+    <div class="nav-brand">
+      <span class="nav-heart">❤️</span>
+      <span>365 Recuerdos</span>
+    </div>
+    <div class="nav-links">
+      <button class="nav-btn active" data-section="countdown-section">⏱ Contador</button>
+      <button class="nav-btn" data-section="letters-section">💌 Cartas</button>
+      <button class="nav-btn" data-section="gallery-section">🖼 Galería</button>
+      <button class="nav-btn" data-section="progress-section">🏆 Logros</button>
+    </div>
+    <button id="btn-add-memory" class="btn-add-nav">+ Nuevo Recuerdo</button>
+  </nav>
+
+  <!-- ===== COUNTDOWN SECTION ===== -->
+  <div id="countdown-section" class="app-section active-section">
+    <div class="section-header">
+      <h2 class="section-title">⏰ Cuenta Regresiva</h2>
+      <p class="section-sub">Para el Día de las Madres — 10 de Mayo</p>
+    </div>
+
+    <!-- Countdown Display -->
+    <div id="countdown-display" class="countdown-wrap">
+      <div class="countdown-grid">
+        <div class="countdown-card" id="cd-days">
+          <div class="cd-number">00</div>
+          <div class="cd-label">Días</div>
+        </div>
+        <div class="cd-sep">:</div>
+        <div class="countdown-card" id="cd-hours">
+          <div class="cd-number">00</div>
+          <div class="cd-label">Horas</div>
+        </div>
+        <div class="cd-sep">:</div>
+        <div class="countdown-card" id="cd-mins">
+          <div class="cd-number">00</div>
+          <div class="cd-label">Minutos</div>
+        </div>
+        <div class="cd-sep">:</div>
+        <div class="countdown-card" id="cd-secs">
+          <div class="cd-number">00</div>
+          <div class="cd-label">Segundos</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Countdown Finished -->
+    <div id="countdown-finished" class="countdown-finished hidden">
+      <div class="cf-icon">🌹</div>
+      <h3 class="cf-title">¡Llegó el momento!</h3>
+      <p class="cf-text">Llegó el momento de guardar nuestros recuerdos.<br>Este regalo no termina hoy, <strong>empieza hoy.</strong></p>
+      <p class="cf-sub">Hoy comienza nuestro álbum de 365 recuerdos.</p>
+    </div>
+
+    <!-- First Mission -->
+    <div id="first-mission" class="first-mission-wrap">
+      <div class="mission-icon">✨</div>
+      <h3 class="mission-title">Misión Principal</h3>
+      <p class="mission-desc">Completa tu primer recuerdo</p>
+      <p class="mission-sub">"Guarda aquí el primer recuerdo de esta nueva historia."</p>
+      <button class="btn-primary" id="btn-open-form">Guardar mi primer recuerdo 💝</button>
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="progress-strip">
+      <div class="ps-label">
+        <span>Tu progreso</span>
+        <span id="ps-count">0 de 365 recuerdos guardados</span>
+      </div>
+      <div class="ps-bar-wrap">
+        <div class="ps-bar" id="ps-bar" style="width:0%"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== LETTERS SECTION ===== -->
+  <div id="letters-section" class="app-section">
+    <div class="section-header">
+      <h2 class="section-title">💌 Cartas Para Mamá</h2>
+      <p class="section-sub">Cada sobre guarda palabras que vienen del corazón</p>
+    </div>
+    <div class="letters-grid" id="letters-grid">
+      <!-- Generated by JS -->
+    </div>
+  </div>
+
+  <!-- ===== GALLERY SECTION ===== -->
+  <div id="gallery-section" class="app-section">
+    <div class="section-header">
+      <h2 class="section-title">🖼 Galería de Recuerdos</h2>
+      <p class="section-sub">"Cada foto guarda una parte de nuestra historia."</p>
+    </div>
+
+    <!-- Category Filters -->
+    <div class="filter-wrap">
+      <div class="filter-tabs" id="filter-tabs">
+        <button class="filter-tab active" data-cat="all">Todos</button>
+        <button class="filter-tab" data-cat="cumpleanos">🎂 Cumpleaños</button>
+        <button class="filter-tab" data-cat="aniversarios">💕 Aniversarios</button>
+        <button class="filter-tab" data-cat="navidad">🎄 Navidad</button>
+        <button class="filter-tab" data-cat="ano-nuevo">🎆 Año Nuevo</button>
+        <button class="filter-tab" data-cat="graduaciones">🎓 Graduaciones</button>
+        <button class="filter-tab" data-cat="dias-especiales">🌸 Días Especiales</button>
+        <button class="filter-tab" data-cat="familia">👨‍👩‍👧 Familia</button>
+        <button class="filter-tab" data-cat="infancia">🧸 Infancia</button>
+        <button class="filter-tab" data-cat="logros">🏅 Logros</button>
+        <button class="filter-tab" data-cat="viajes">✈️ Viajes</button>
+        <button class="filter-tab" data-cat="fotos-favoritas">📸 Fotos Favoritas</button>
+        <button class="filter-tab" data-cat="cartas">💌 Cartas</button>
+        <button class="filter-tab" data-cat="momentos-dificiles">🕊 Momentos Difíciles</button>
+        <button class="filter-tab" data-cat="bendiciones">✨ Bendiciones</button>
+        <button class="filter-tab" data-cat="sorpresa">🎁 Sorpresa</button>
+      </div>
+      <div class="search-wrap">
+        <input type="text" id="search-input" class="search-input" placeholder="🔍 Buscar recuerdos..." />
+      </div>
+    </div>
+
+    <!-- Gallery Grid -->
+    <div class="gallery-grid" id="gallery-grid">
+      <!-- Rendered by JS -->
+    </div>
+  </div>
+
+  <!-- ===== PROGRESS SECTION ===== -->
+  <div id="progress-section" class="app-section">
+    <div class="section-header">
+      <h2 class="section-title">🏆 Logros y Progreso</h2>
+      <p class="section-sub">"365 momentos para recordar cuánto te amo."</p>
+    </div>
+
+    <div class="progress-main">
+      <div class="progress-circle-wrap">
+        <svg class="progress-circle" viewBox="0 0 200 200">
+          <circle class="pc-bg" cx="100" cy="100" r="80"/>
+          <circle class="pc-fill" id="pc-fill" cx="100" cy="100" r="80" stroke-dasharray="502" stroke-dashoffset="502"/>
+        </svg>
+        <div class="pc-text">
+          <span id="pc-number">0</span>
+          <span class="pc-total">/365</span>
+          <span class="pc-label">recuerdos</span>
+        </div>
+      </div>
+      <div class="progress-stats">
+        <div class="stat-card">
+          <div class="stat-num" id="stat-photos">0</div>
+          <div class="stat-label">Con foto</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" id="stat-cats">0</div>
+          <div class="stat-label">Categorías</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" id="stat-achievements">0</div>
+          <div class="stat-label">Logros</div>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="achievements-title">🌟 Mis Logros</h3>
+    <div class="achievements-grid" id="achievements-grid">
+      <!-- Rendered by JS -->
+    </div>
+
+    <!-- Final Letter -->
+    <div class="final-letter">
+      <div class="fl-decoration">🌹 🌹 🌹</div>
+      <h3 class="fl-title">Mamá...</h3>
+      <p class="fl-text">Este regalo no es solo una página.<br>Es un lugar para guardar nuestra historia.<br><br>Cada recuerdo que guardes aquí será una prueba<br>de que nuestro amor existe más allá del tiempo.<br><br>Un recuerdo al día, un amor para toda la vida.<br>Este álbum crecerá contigo.</p>
+      <p class="fl-signature">Con todo mi amor, siempre.</p>
+      <div class="fl-decoration">❤️</div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ===== MODAL: MEMORY FORM ===== -->
+<div id="memory-modal" class="modal-overlay hidden">
+  <div class="modal-card">
+    <button class="modal-close" id="btn-close-modal">✕</button>
+    <h2 class="modal-title">💝 Guardar Recuerdo</h2>
+    <p class="modal-sub">Cada recuerdo es una parte de nuestra historia</p>
+
+    <form id="memory-form" class="memory-form" novalidate>
+      <!-- Photo Upload -->
+      <div class="form-group">
+        <label class="form-label">📸 Foto del recuerdo</label>
+        <div class="photo-upload" id="photo-upload-area">
+          <input type="file" id="photo-input" accept="image/*" hidden />
+          <div class="pu-placeholder" id="pu-placeholder">
+            <div class="pu-icon">📷</div>
+            <p>Toca para agregar una foto</p>
+          </div>
+          <img id="photo-preview" class="pu-preview hidden" alt="Vista previa" />
+        </div>
+      </div>
+
+      <!-- Title -->
+      <div class="form-group">
+        <label class="form-label" for="mem-title">✏️ Título del recuerdo</label>
+        <input type="text" id="mem-title" class="form-input" placeholder="Ej: El día que fuimos al parque..." maxlength="80" required />
+      </div>
+
+      <!-- Date & Category row -->
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="mem-date">📅 Fecha</label>
+          <input type="date" id="mem-date" class="form-input" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="mem-category">🏷 Categoría</label>
+          <select id="mem-category" class="form-input" required>
+            <option value="">Selecciona...</option>
+            <option value="cumpleanos">🎂 Cumpleaños</option>
+            <option value="aniversarios">💕 Aniversarios</option>
+            <option value="navidad">🎄 Navidad</option>
+            <option value="ano-nuevo">🎆 Año Nuevo</option>
+            <option value="graduaciones">🎓 Graduaciones</option>
+            <option value="dias-especiales">🌸 Días Especiales</option>
+            <option value="familia">👨‍👩‍👧 Momentos Familiares</option>
+            <option value="infancia">🧸 Recuerdos de Infancia</option>
+            <option value="logros">🏅 Logros</option>
+            <option value="viajes">✈️ Viajes</option>
+            <option value="fotos-favoritas">📸 Fotos Favoritas</option>
+            <option value="cartas">💌 Cartas Personales</option>
+            <option value="momentos-dificiles">🕊 Momentos Difíciles Superados</option>
+            <option value="bendiciones">✨ Bendiciones</option>
+            <option value="sorpresa">🎁 Recuerdo Sorpresa</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Description -->
+      <div class="form-group">
+        <label class="form-label" for="mem-desc">📖 ¿Qué pasó ese día?</label>
+        <textarea id="mem-desc" class="form-input form-textarea" placeholder="Cuéntame todo sobre ese momento especial..." rows="4"></textarea>
+      </div>
+
+      <!-- Letter -->
+      <div class="form-group">
+        <label class="form-label" for="mem-letter">💌 ¿Por qué este recuerdo es especial?</label>
+        <textarea id="mem-letter" class="form-input form-textarea" placeholder="Escribe una carta corta sobre lo que sientes..." rows="4"></textarea>
+      </div>
+
+      <!-- Emotion -->
+      <div class="form-group">
+        <label class="form-label">💖 Emoción del recuerdo</label>
+        <div class="emotion-grid">
+          <label class="emotion-opt"><input type="radio" name="emotion" value="alegria" /><span>😊 Alegría</span></label>
+          <label class="emotion-opt"><input type="radio" name="emotion" value="amor" /><span>❤️ Amor</span></label>
+          <label class="emotion-opt"><input type="radio" name="emotion" value="nostalgia" /><span>🥹 Nostalgia</span></label>
+          <label class="emotion-opt"><input type="radio" name="emotion" value="orgullo" /><span>🌟 Orgullo</span></label>
+          <label class="emotion-opt"><input type="radio" name="emotion" value="paz" /><span>🕊 Paz</span></label>
+          <label class="emotion-opt"><input type="radio" name="emotion" value="gratitud" /><span>🙏 Gratitud</span></label>
+        </div>
+      </div>
+
+      <input type="hidden" id="mem-edit-id" value="" />
+
+      <button type="submit" class="btn-save-memory">
+        <span>💾 Guardar Recuerdo</span>
+        <div class="btn-shimmer"></div>
+      </button>
+    </form>
+  </div>
+</div>
+
+<!-- ===== MODAL: VIEW MEMORY ===== -->
+<div id="view-modal" class="modal-overlay hidden">
+  <div class="modal-card modal-view">
+    <button class="modal-close" id="btn-close-view">✕</button>
+    <div id="view-content"></div>
+  </div>
+</div>
+
+<!-- ===== MODAL: LETTER ===== -->
+<div id="letter-modal" class="modal-overlay hidden">
+  <div class="letter-modal-card">
+    <button class="modal-close" id="btn-close-letter">✕</button>
+    <div id="letter-content"></div>
+  </div>
+</div>
+
+<!-- ===== ACHIEVEMENT POPUP ===== -->
+<div id="achievement-popup" class="achievement-popup hidden">
+  <div class="ap-card">
+    <div class="ap-icon" id="ap-icon">🏆</div>
+    <div class="ap-badge">¡Logro Desbloqueado!</div>
+    <div class="ap-title" id="ap-title">Primer Recuerdo</div>
+    <div class="ap-desc" id="ap-desc">Has guardado tu primer recuerdo ❤️</div>
+  </div>
+  <canvas id="confetti-canvas" class="confetti-canvas"></canvas>
+</div>
+
+<!-- ===== TOAST ===== -->
+<div id="toast" class="toast hidden"></div>
+
+<script src="js/storage.js"></script>
+<script src="js/achievements.js"></script>
+<script src="js/gallery.js"></script>
+<script src="js/letters.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
